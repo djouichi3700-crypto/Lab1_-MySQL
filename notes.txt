@@ -1,0 +1,251 @@
+Lab 1 - MySQL
+
+Étape 1 : Installation de MySQL
+
+Dans cette étape, j'ai découvert comment installer MySQL selon le système d'exploitation utilisé.
+
+- MySQL est un logiciel qui permet de créer et de gérer des bases de données.
+- MySQL Server s'occupe du fonctionnement des bases de données.
+- MySQL Client permet de se connecter au serveur et d'exécuter des commandes.
+- Le service MySQL doit être démarré pour pouvoir utiliser le serveur.
+
+À retenir :
+
+Sous Windows, on peut installer MySQL avec MySQL Installer en choisissant l'option Developer Default.
+
+La commande "sudo systemctl status mysql" permet de vérifier l'état du service sous Linux
+
+Étape 2 : Démarrage et sécurisation
+
+Dans cette étape, j'ai appris pourquoi il est important de sécuriser MySQL après son installation.
+
+La sécurisation permet de protéger le serveur et les données contre les accès non autorisés.
+
+Le script "mysql_secure_installation" permet de réaliser plusieurs opérations :
+
+- Définir un mot de passe pour l'utilisateur root.
+- Supprimer les utilisateurs anonymes.
+- Désactiver la connexion root à distance.
+- Supprimer la base de données de test.
+- Recharger les tables des privilèges pour appliquer les modifications.
+
+Remarque :
+
+La commande "sudo mysql_secure_installation" est utilisée sous Linux. Je n'ai pas exécuté cette commande sur mon environnement Windows.
+
+
+
+Étape 3 : Utilisation de l'interface en ligne de commande (CLI)
+
+Pour accéder à MySQL, j'utilise la commande suivante dans CMD :
+
+"mysql -u root -p"
+
+- "-u root" : permet de se connecter avec l'utilisateur root.
+- "-p" : demande le mot de passe de l'utilisateur.
+
+Après la connexion, le symbole "mysql>" apparaît. Cela signifie que je peux commencer à écrire les commandes SQL.
+
+Quelques commandes utiles :
+
+- "\s" : affiche les informations sur le serveur MySQL.
+- "\q" : permet de quitter MySQL.
+- "\h" : affiche l'aide.
+
+Remarque :
+
+Les commandes SQL doivent se terminer par un point-virgule ";". La flèche vers le haut permet de retrouver les commandes précédentes.
+
+
+
+Étape 4 : Création et sélection d'une base de données
+
+Dans cette étape, j'ai appris à créer une base de données et à la sélectionner avant de travailler avec les tables.
+
+J'ai utilisé les commandes suivantes :
+
+- "CREATE DATABASE testdb" : pour créer une nouvelle base de données.
+- "USE testdb" : pour sélectionner la base de données.
+- "SHOW DATABASES" : pour afficher les bases de données disponibles.
+
+J'ai aussi découvert deux paramètres :
+
+- "utf8mb4" : permet de prendre en charge les caractères Unicode.
+- "utf8mb4_unicode_ci" : permet de comparer les textes sans distinguer les majuscules et les minuscules.
+
+À retenir : Il faut sélectionner la base de données avec "USE" avant de créer les tables.
+
+ etape 5 Création et peuplement d’une table
+Structure d'une table
+Une table est l'unité fondamentale de stockage des données dans une base relationnelle. Elle est composée de colonnes (attributs) et de lignes (enregistrements).
+
+Création de la table utilisateur
+Nous allons créer une table pour stocker des informations sur des utilisateurs.
+
+CREATE TABLE utilisateur (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  nom   VARCHAR(50) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+Détails des colonnes
+id INT AUTO_INCREMENT PRIMARY KEY : Clé primaire unique, générée automatiquement. Chaque nouvel enregistrement reçoit un identifiant unique.
+nom VARCHAR(50) NOT NULL : Chaîne de caractères de 50 caractères maximum. "NOT NULL" signifie que cette colonne ne peut pas être vide.
+email VARCHAR(100) NOT NULL UNIQUE : Chaîne de caractères de 100 caractères maximum. "UNIQUE" garantit que chaque email est unique dans la table.
+Moteur de stockage
+ENGINE=InnoDB spécifie le moteur de stockage. InnoDB est le moteur par défaut depuis MySQL 5.5. Il supporte les transactions, les clés étrangères et la récupération après crash.
+
+Insertion de données
+Utilisons la commande INSERT pour ajouter des enregistrements.
+
+INSERT INTO utilisateur (nom, email) VALUES 
+('Alice Dupont', 'alice@example.com'),
+('Bob Martin', 'bob@example.com'),
+('Charlie Leroy', 'charlie@test.org');
+Vérification
+Consultez la table pour vérifier que les données ont été insérées :
+
+SELECT * FROM utilisateur;
+Erreur courante : Si vous essayez d'insérer un email déjà existant, MySQL rejettera l'insertion en raison de la contrainte UNIQUE. C'est un mécanisme d'intégrité des données.
+
+
+Étape 6 : Interrogation des données
+
+Dans cette étape, j'ai appris à récupérer et organiser les données avec la commande SELECT.
+
+Les commandes utilisées :
+
+- SELECT * : affiche toutes les colonnes et toutes les lignes.
+- WHERE : permet de filtrer les données selon une condition.
+- LIKE : permet de rechercher un texte selon un modèle.
+- % : représente zéro ou plusieurs caractères.
+- COUNT(*) : compte le nombre total de lignes.
+- ORDER BY : permet de trier les résultats.
+- ASC : ordre croissant.
+- DESC : ordre décroissant.
+- LIMIT : limite le nombre de résultats affichés.
+
+À retenir : Il est préférable de préciser les colonnes nécessaires au lieu d'utiliser SELECT * lorsqu'on travaille avec de grandes tables.
+
+
+
+Étape 7 : Mise à jour et suppression de données
+
+Dans cette étape, j'ai appris à modifier et supprimer des données dans une table.
+
+Les commandes utilisées :
+
+- UPDATE : permet de modifier les informations d'un utilisateur.
+- SET : indique la nouvelle valeur à enregistrer.
+- WHERE : permet de choisir la ligne à modifier.
+- DELETE : permet de supprimer un enregistrement.
+- START TRANSACTION : commence une transaction.
+- ROLLBACK : annule les modifications effectuées pendant la transaction.
+- COMMIT : confirme les modifications de façon définitive.
+
+Remarque :
+
+Il faut toujours utiliser WHERE avec UPDATE et DELETE pour éviter de modifier ou supprimer toutes les lignes de la table.
+
+J'ai utilisé ROLLBACK pour annuler la suppression de Alice et conserver ses informations.
+
+Étape 8 : Gestion des index et performance
+
+- Un index est une structure de données qui permet d'accélérer les recherches dans une table.
+- Sans index, MySQL peut effectuer une lecture de toutes les lignes (Full Table Scan).
+- "CREATE INDEX" permet de créer un index.
+- "SHOW INDEX" permet de consulter les index d'une table.
+- "EXPLAIN" permet d'analyser l'exécution d'une requête et de voir si un index est utilisé.
+- "DROP INDEX" permet de supprimer un index.
+- Les index accélèrent les recherches, mais peuvent ralentir légèrement les opérations INSERT, UPDATE et DELETE.
+
+Types d'index :
+
+- B-Tree : utilisé par défaut, adapté aux recherches par égalité et par plage.
+- Full-Text : utilisé pour les recherches de texte libre.
+- Hash : supporté par le moteur Memory, mais pas par InnoDB.
+
+
+Etape 9 : Aide et documentation intégrée
+La commande HELP permet d'obtenir une aide sur les commandes MySQL.
+
+HELP SHOW DATABASES : affiche l'aide sur les bases de données.
+
+HELP CREATE TABLE : affiche la syntaxe de création d'une table.
+
+HELP SELECT : affiche les options de la commande SELECT.
+
+HELP GRANT : affiche les options de gestion des privilèges.
+
+SHOW PROCESSLIST : affiche les processus actifs.
+
+SHOW STATUS : affiche l'état du serveur.
+
+SHOW VARIABLES : affiche les paramètres de configuration du serveur.
+Etape 10 : Gestion des utilisateurs et privileges
+
+Le principe du moindre privilege consiste  à donner
+à chaque utilisateur uniquement les droits necessaires.
+
+CREATE USER : creer un nouvel utilisateur.
+
+GRANT : attribuer des privileges.
+
+FLUSH PRIVILEGES : recharger les privileges.
+
+SHOW GRANTS : afficher les privileges d'un utilisateur.
+
+DROP USER : supprimer un utilisateur.
+
+Types de privileges :
+
+SELECT : lire les donnees.
+INSERT : ajouter des donnees.
+UPDATE : modifier les donnees.
+DELETE : supprimer des donnees.
+CREATE : creer des bases et des tables.
+DROP : supprimer des bases et des tables.
+
+Securite : Ne jamais donner tous les privileges
+à un utilisateur d'application.
+Etape 12 : Nettoyage et bonnes pratiques
+
+1. Suppression des objets de test
+
+Suppression de la table :
+
+DROP TABLE utilisateur;
+
+Suppression de la base de données :
+
+DROP DATABASE testdb;
+
+Quitter MySQL CLI :
+
+EXIT;
+
+2. Bonnes pratiques de développement
+
+- Utiliser des scripts versionnés : enregistrer les commandes SQL dans des fichiers .sql sous contrôle de version Git.
+- Commenter les scripts : expliquer l'intention de chaque requête.
+- Tester en local : valider les requêtes sur une base de test avant de les appliquer en production.
+- Utiliser des transactions : garantir l'atomicité des opérations critiques.
+
+3. Structure recommandée d'un projet SQL
+
+projet_sql/
+├── 01_create_database.sql
+├── 02_create_tables.sql
+├── 03_insert_data.sql
+├── 04_create_indexes.sql
+└── 05_grant_privileges.sql
+
+
+
+
+
+
+
+
+
+
+
